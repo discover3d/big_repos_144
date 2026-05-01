@@ -1,0 +1,6 @@
+[gd_resource type="CanvasTexture" load_steps=2 format=3 uid="uid://dg6dxq30b3xqu"]
+
+[ext_resource type="Texture2D" uid="uid://dj6fhm5hgxgeo" path="res://assets/UI/Weapon Icons/HUD - Weapon Icon Layouts (GAL)20.png" id="1_f6thg"]
+
+[resource]
+diffuse_texture = ExtResource("1_f6thg")

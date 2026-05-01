@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://d3uvvv0uy2t0r"]
+
+[ext_resource type="Script" path="res://actors/objs/Bullet.gd" id="1_f3tsd"]
+[ext_resource type="Texture2D" uid="uid://dx46ombgu3m5t" path="res://assets/0x72_DungeonTilesetII_v1.3.png" id="2_bjs65"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wofd5"]
+radius = 5.0
+
+[node name="Bullet" type="Node2D"]
+script = ExtResource("1_f3tsd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_bjs65")
+region_enabled = true
+region_rect = Rect2(336, 176, 16, 16)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 128
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_wofd5")
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

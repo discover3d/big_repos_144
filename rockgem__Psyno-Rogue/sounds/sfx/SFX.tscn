@@ -1,0 +1,50 @@
+[gd_scene load_steps=10 format=3 uid="uid://c807bk4essmq8"]
+
+[ext_resource type="AudioStream" uid="uid://pt46th703ww2" path="res://sounds/sfx/Pop1.wav" id="1_l7srv"]
+[ext_resource type="AudioStream" uid="uid://dli0v650hewwq" path="res://sounds/sfx/Click4.wav" id="2_gb16b"]
+[ext_resource type="AudioStream" uid="uid://d3uyyouprvgy1" path="res://sounds/sfx/Pop2.wav" id="2_ks4c5"]
+[ext_resource type="AudioStream" uid="uid://dby1hj7pc02up" path="res://sounds/sfx/FireBigLit1.wav" id="3_um7x8"]
+[ext_resource type="AudioStream" uid="uid://cpxsmlmfapga4" path="res://sounds/sfx/Hit5.wav" id="4_oi8mc"]
+[ext_resource type="AudioStream" uid="uid://s8fhiolbqpkq" path="res://sounds/sfx/Hit6.wav" id="5_sscny"]
+[ext_resource type="AudioStream" uid="uid://vuxwjdokvndk" path="res://sounds/sfx/HitGore1.wav" id="6_wrb20"]
+[ext_resource type="AudioStream" uid="uid://bsqfkwjvujn20" path="res://sounds/sfx/Coin3.wav" id="8_qws4l"]
+[ext_resource type="AudioStream" uid="uid://vxtla5og15wf" path="res://sounds/sfx/Spelll10.wav" id="9_y2gd8"]
+
+[node name="SFX" type="Node"]
+process_mode = 3
+
+[node name="Pop" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_l7srv")
+bus = &"SFX"
+
+[node name="Pop2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_ks4c5")
+bus = &"SFX"
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_gb16b")
+bus = &"SFX"
+
+[node name="Fire" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_um7x8")
+bus = &"SFX"
+
+[node name="Hit" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_oi8mc")
+bus = &"SFX"
+
+[node name="Hit2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_sscny")
+bus = &"SFX"
+
+[node name="Hit3" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_wrb20")
+bus = &"SFX"
+
+[node name="Coin" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_qws4l")
+bus = &"SFX"
+
+[node name="Spell" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_y2gd8")
+bus = &"SFX"

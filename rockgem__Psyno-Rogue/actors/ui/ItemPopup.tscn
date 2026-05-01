@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://bnyij42pv1iu"]
+
+[ext_resource type="Script" path="res://actors/ui/ItemPopup.gd" id="1_7ew5m"]
+
+[node name="ItemPopup" type="VBoxContainer"]
+offset_right = 118.0
+offset_bottom = 54.0
+script = ExtResource("1_7ew5m")
+
+[node name="ItemName" type="Label" parent="."]
+layout_mode = 2
+text = "Item Name"
+
+[node name="Info" type="Label" parent="."]
+layout_mode = 2
+
+[node name="Combine" type="Button" parent="."]
+layout_mode = 2
+text = "Combine"
+
+[node name="Recycle" type="Button" parent="."]
+layout_mode = 2
+text = "Recycle"

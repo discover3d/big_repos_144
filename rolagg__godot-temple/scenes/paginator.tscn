@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cvsl6660k3nur"]
+
+[ext_resource type="Script" path="res://scripts/paginator.gd" id="1_ideag"]
+
+[node name="Paginator" type="Node3D"]
+script = ExtResource("1_ideag")

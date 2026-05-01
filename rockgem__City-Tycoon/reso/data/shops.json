@@ -1,0 +1,82 @@
+{
+	"shop_bakery":{
+		"price": 10000,
+		"name": "Bakery",
+		"id": "shop_bakery",
+		"level": 1,
+		"exp": 0,
+		"exp_max": 10,
+		"base_upgrades_increment": 2.2,
+		"upgrades": {
+			"improve": 0,
+			"staff": 0,
+			"efficiency": 0
+		},
+		"is_unlocked": true,
+		"profits": 3000,
+	},
+	"shop_icecream":{
+		"price": 300000,
+		"name": "Ice Cream Shop",
+		"id": "shop_icecream",
+		"level": 1,
+		"exp": 0,
+		"exp_max": 10,
+		"base_upgrades_increment": 2.5,
+		"upgrades": {
+			"improve": 0,
+			"staff": 0,
+			"efficiency": 0
+		},
+		"is_unlocked": false,
+		"profits": 40000,
+	},
+	"shop_clothes":{
+		"price": 2000000,
+		"name": "Clothing Store",
+		"id": "shop_clothes",
+		"level": 1,
+		"exp": 0,
+		"exp_max": 10,
+		"base_upgrades_increment": 3.5,
+		"upgrades": {
+			"improve": 0,
+			"staff": 0,
+			"efficiency": 0
+		},
+		"is_unlocked": false,
+		"profits": 100000,
+	},
+	"shop_meat":{
+		"price": 50000000,
+		"name": "Meat Shop",
+		"id": "shop_meat",
+		"level": 1,
+		"exp": 0,
+		"exp_max": 10,
+		"base_upgrades_increment": 3.5,
+		"upgrades": {
+			"improve": 0,
+			"staff": 0,
+			"efficiency": 0
+		},
+		"is_unlocked": false,
+		"profits": 1200000,
+	},
+	"shop_gym":{
+		"price": 100000000,
+		"name": "Fitness Gym",
+		"id": "shop_gym",
+		"level": 1,
+		"exp": 0,
+		"exp_max": 10,
+		"base_upgrades_increment": 3.5,
+		"upgrades": {
+			"improve": 0,
+			"staff": 0,
+			"efficiency": 0
+		},
+		"is_unlocked": false,
+		"profits": 3500000,
+	}
+}

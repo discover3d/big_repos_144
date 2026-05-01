@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://dm5mqv3wb57vi"]
+
+[ext_resource type="Script" path="res://actors/ui/CategotyButton.gd" id="1_70m0b"]
+[ext_resource type="Texture2D" uid="uid://dhldxd68fu83m" path="res://reso/data/icons/ui_helm.tres" id="1_xi8ug"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6kx3o"]
+font_size = 8
+
+[node name="CategoryButton" type="Panel"]
+custom_minimum_size = Vector2(40, 40)
+size_flags_vertical = 4
+script = ExtResource("1_70m0b")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_right = -5.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_xi8ug")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -31.0
+offset_top = -11.0
+offset_right = 31.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Characters"
+label_settings = SubResource("LabelSettings_6kx3o")
+horizontal_alignment = 1
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

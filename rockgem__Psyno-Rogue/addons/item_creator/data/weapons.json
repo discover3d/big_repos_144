@@ -1,0 +1,80 @@
+{
+  "Mage Staff": {
+	"id": "staff_1",
+	"name": "Mage Staff",
+	"item_type": "staff_1",
+	"damage": 2,
+	"critical_rate": 0,
+	"critical_hit": 1,
+	"attack_speed": 0.2,
+	"life_steal": 0,
+	"life_steal_chance": 0,
+	"heal_hp_chance": 0,
+	"heal_hp_rate": 0
+  },
+  "Vengeful Wand": {
+	"id": "staff_2",
+	"name": "Vengeful Wand",
+	"item_type": "staff_2",
+	"damage": 6,
+	"critical_rate": 0,
+	"critical_hit": 1,
+	"attack_speed": 0.2,
+	"life_steal": 0,
+	"life_steal_chance": 0,
+	"heal_hp_chance": 0,
+	"heal_hp_rate": 0
+  },
+  "Slicer": {
+	"id": "sword_1",
+	"name": "Slicer",
+	"item_type": "sword_1",
+	"damage": 8,
+	"critical_rate": 0,
+	"critical_hit": 1,
+	"attack_speed": 1,
+	"life_steal": 0,
+	"life_steal_chance": 0,
+	"heal_hp_chance": 0,
+	"heal_hp_rate": 0
+  },
+  "Gold Orb": {
+	"id": "staff_3",
+	"name": "Gold Orb",
+	"item_type": "staff_3",
+	"damage": 7,
+	"critical_rate": 0,
+	"critical_hit": 1,
+	"attack_speed": 0.4,
+	"life_steal": 0,
+	"life_steal_chance": 0,
+	"heal_hp_chance": 0,
+	"heal_hp_rate": 0
+  },
+  "Undead Staff": {
+	"id": "staff_4",
+	"name": "Undead Staff",
+	"item_type": "staff_4",
+	"damage": 4,
+	"critical_rate": 0,
+	"critical_hit": 1,
+	"attack_speed": 0.2,
+	"life_steal": 0,
+	"life_steal_chance": 0,
+	"heal_hp_chance": 0,
+	"heal_hp_rate": 0
+  },
+  "Revenger": {
+	"id": "staff_5",
+	"name": "Revenger",
+	"item_type": "staff_5",
+	"damage": 11,
+	"critical_rate": 0,
+	"critical_hit": 1,
+	"attack_speed": 0.5,
+	"life_steal": 0,
+	"life_steal_chance": 0,
+	"heal_hp_chance": 0,
+	"heal_hp_rate": 0
+  }
+}

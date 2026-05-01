@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://bc3y7t5782syf"]
+
+[ext_resource type="Script" path="res://actors/components/Hurtbox.gd" id="1_5nuc5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a12w0"]
+radius = 8.06226
+
+[node name="Hurtbox" type="Area2D"]
+self_modulate = Color(1, 0.239216, 0.294118, 1)
+script = ExtResource("1_5nuc5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_a12w0")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

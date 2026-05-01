@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://cj0duyk2gdfok"]
+
+[ext_resource type="Script" path="res://actors/objs/DamageFloater.gd" id="1_eripi"]
+
+[node name="DamageFloater" type="Node2D"]
+script = ExtResource("1_eripi")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -20.0
+offset_top = -5.0
+offset_right = 20.0
+offset_bottom = 11.0
+text = "99"
+horizontal_alignment = 1

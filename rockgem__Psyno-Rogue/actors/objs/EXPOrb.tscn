@@ -1,0 +1,66 @@
+[gd_scene load_steps=10 format=3 uid="uid://bixtnhy31xo8f"]
+
+[ext_resource type="Script" path="res://actors/objs/EXPOrb.gd" id="1_ckb40"]
+[ext_resource type="Texture2D" uid="uid://dx46ombgu3m5t" path="res://assets/0x72_DungeonTilesetII_v1.3.png" id="1_rjfxs"]
+[ext_resource type="Texture2D" uid="uid://db3furl8xxor" path="res://assets/coin.png" id="3_82vp0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_op2nr"]
+atlas = ExtResource("3_82vp0")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kyh7"]
+atlas = ExtResource("3_82vp0")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_75lcl"]
+atlas = ExtResource("3_82vp0")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52yuc"]
+atlas = ExtResource("3_82vp0")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5iwil"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_op2nr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kyh7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_75lcl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52yuc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0d5qq"]
+radius = 4.0
+
+[node name="EXPOrb" type="Node2D"]
+script = ExtResource("1_ckb40")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("1_rjfxs")
+region_enabled = true
+region_rect = Rect2(304, 208, 16, 16)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_5iwil")
+autoplay = "default"
+frame_progress = 0.393354
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 32
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_0d5qq")

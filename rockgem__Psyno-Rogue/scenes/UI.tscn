@@ -1,0 +1,324 @@
+[gd_scene load_steps=17 format=3 uid="uid://oleac8emtvri"]
+
+[ext_resource type="Script" path="res://scenes/UI.gd" id="1_u4i3m"]
+[ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://joystick/virtual_joystick.tscn" id="2_2vwc2"]
+[ext_resource type="PackedScene" uid="uid://bu73tgn76plbg" path="res://actors/ui/ShopControl.tscn" id="3_7o2u7"]
+[ext_resource type="Texture2D" uid="uid://db3furl8xxor" path="res://assets/coin.png" id="4_lydvg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8jutv"]
+font_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_6tgcr"]
+font_size = 14
+outline_size = 2
+outline_color = Color(0.0352941, 0.0352941, 0.0352941, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_god2o"]
+atlas = ExtResource("4_lydvg")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rngrc"]
+atlas = ExtResource("4_lydvg")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6g71"]
+atlas = ExtResource("4_lydvg")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dyhee"]
+atlas = ExtResource("4_lydvg")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jume2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_god2o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rngrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6g71")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dyhee")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ngqqv"]
+font_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oy6b5"]
+bg_color = Color(0.364706, 0.137255, 0.152941, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i108m"]
+bg_color = Color(0.909804, 0.129412, 0.14902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wrli1"]
+bg_color = Color(0.14902, 0.364706, 0.133333, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iutx6"]
+bg_color = Color(0.164706, 0.964706, 0.192157, 1)
+
+[node name="UI" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u4i3m")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 90
+
+[node name="GameOverControl" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/GameOverControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.141176, 0.141176, 0.141176, 0.827451)
+
+[node name="Panel" type="Panel" parent="CanvasLayer/GameOverControl"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -119.0
+offset_top = -71.0
+offset_right = 119.0
+offset_bottom = 71.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GameOverControl/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 63.0
+offset_top = 12.0
+offset_right = -63.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/GameOverControl/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Game over."
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/GameOverControl/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Waves: 1"
+label_settings = SubResource("LabelSettings_8jutv")
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="CanvasLayer/GameOverControl/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Earned Gold: 1"
+label_settings = SubResource("LabelSettings_8jutv")
+horizontal_alignment = 1
+
+[node name="Quit" type="Button" parent="CanvasLayer/GameOverControl/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Quit"
+
+[node name="Wave" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 4.0
+offset_right = 20.0
+offset_bottom = 21.0
+grow_horizontal = 2
+text = "Wave 1"
+label_settings = SubResource("LabelSettings_6tgcr")
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 16.0
+offset_right = 20.0
+offset_bottom = 33.0
+grow_horizontal = 2
+text = "60.0"
+label_settings = SubResource("LabelSettings_6tgcr")
+horizontal_alignment = 1
+
+[node name="Movement" parent="." instance=ExtResource("2_2vwc2")]
+process_mode = 1
+modulate = Color(1, 1, 1, 0.188235)
+layout_mode = 1
+offset_left = 28.0
+offset_top = -137.0
+offset_right = 328.0
+offset_bottom = 163.0
+scale = Vector2(0.439, 0.439)
+clampzone_size = 20.0
+
+[node name="Aim" parent="." instance=ExtResource("2_2vwc2")]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -94.0
+offset_top = -90.0
+offset_right = 206.0
+offset_bottom = 210.0
+grow_horizontal = 0
+scale = Vector2(0.293, 0.293)
+clampzone_size = 20.0
+action_left = "test"
+action_right = "test"
+action_up = "test"
+action_down = "test"
+
+[node name="XPBar" type="ProgressBar" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = -4.0
+offset_bottom = 10.0
+grow_horizontal = 2
+value = 40.0
+show_percentage = false
+
+[node name="Coins" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 19.0
+offset_top = 31.0
+offset_right = 50.0
+offset_bottom = 47.0
+text = "99999"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Coins"]
+position = Vector2(-7, 7)
+sprite_frames = SubResource("SpriteFrames_jume2")
+autoplay = "default"
+
+[node name="HUD" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = -26.0
+offset_top = -5.0
+offset_right = 95.0
+offset_bottom = 35.0
+theme_override_constants/separation = -4
+alignment = 1
+
+[node name="HP" type="HBoxContainer" parent="HUD"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/HP"]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Health"
+label_settings = SubResource("LabelSettings_ngqqv")
+vertical_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="HUD/HP"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_oy6b5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_i108m")
+value = 40.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="HUD/HP/ProgressBar"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.5
+offset_top = -5.0
+offset_right = 20.5
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "10/10"
+label_settings = SubResource("LabelSettings_ngqqv")
+horizontal_alignment = 1
+
+[node name="XP" type="HBoxContainer" parent="HUD"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/XP"]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "XP"
+label_settings = SubResource("LabelSettings_ngqqv")
+vertical_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="HUD/XP"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_wrli1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_iutx6")
+value = 40.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="HUD/XP/ProgressBar"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.5
+offset_top = -5.0
+offset_right = 20.5
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "10/10"
+label_settings = SubResource("LabelSettings_ngqqv")
+horizontal_alignment = 1
+
+[node name="ShopControl" parent="." instance=ExtResource("3_7o2u7")]
+visible = false
+layout_mode = 1
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 60.0
+one_shot = true
+autostart = true
+
+[connection signal="pressed" from="CanvasLayer/GameOverControl/Panel/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

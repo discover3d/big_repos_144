@@ -1,0 +1,78 @@
+[gd_scene load_steps=8 format=3 uid="uid://bw8vt3wggdqts"]
+
+[ext_resource type="Script" path="res://actors/ui/Card.gd" id="1_smwmj"]
+[ext_resource type="LabelSettings" uid="uid://dgh0xk7c21bjp" path="res://reso/styles/label_6px.tres" id="2_bkxcp"]
+[ext_resource type="Texture2D" uid="uid://dqbmegq4c1qt5" path="res://reso/data/icons/staff_1.tres" id="2_cmxwe"]
+[ext_resource type="Texture2D" uid="uid://bpses46bwnxun" path="res://assets/coin_single.png" id="2_ttcg8"]
+[ext_resource type="StyleBox" uid="uid://bv0w6aqbokqfo" path="res://reso/styles/button_gold.tres" id="4_2bcyr"]
+[ext_resource type="StyleBox" uid="uid://15j1lrljefdn" path="res://reso/styles/button_gold_disabled.tres" id="5_23mxg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u2tdv"]
+bg_color = Color(0.0509804, 0.0509804, 0.0509804, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Card" type="Panel"]
+offset_right = 85.0
+offset_bottom = 115.0
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_u2tdv")
+script = ExtResource("1_smwmj")
+
+[node name="ItemName" type="Label" parent="."]
+layout_mode = 2
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 82.0
+offset_bottom = 19.0
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 10
+text = "Rifle"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 15.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="VBoxContainer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_cmxwe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Damage: 4"
+label_settings = ExtResource("2_bkxcp")
+autowrap_mode = 2
+clip_text = true
+
+[node name="Buy" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+focus_mode = 0
+theme_override_colors/font_color = Color(0.25098, 0.262745, 0.141176, 1)
+theme_override_styles/normal = ExtResource("4_2bcyr")
+theme_override_styles/hover = ExtResource("4_2bcyr")
+theme_override_styles/pressed = ExtResource("4_2bcyr")
+theme_override_styles/disabled = ExtResource("5_23mxg")
+theme_override_styles/focus = ExtResource("4_2bcyr")
+text = "999"
+icon = ExtResource("2_ttcg8")
+
+[connection signal="pressed" from="VBoxContainer/Buy" to="." method="_on_buy_pressed"]

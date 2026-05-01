@@ -1,0 +1,330 @@
+[gd_scene load_steps=14 format=2]
+
+[ext_resource path="res://scripts/UI.gd" type="Script" id=1]
+[ext_resource path="res://resources/styles/panel_brown.tres" type="StyleBox" id=2]
+[ext_resource path="res://resources/styles/small_panel_blue.tres" type="StyleBox" id=3]
+[ext_resource path="res://resources/styles/small_panel_brown.tres" type="StyleBox" id=4]
+[ext_resource path="res://scripts/Main.gd" type="Script" id=5]
+[ext_resource path="res://actors/ui/BagDisplay.tscn" type="PackedScene" id=6]
+[ext_resource path="res://scripts/Bag.gd" type="Script" id=7]
+[ext_resource path="res://actors/ui/StatBox.tscn" type="PackedScene" id=8]
+[ext_resource path="res://scenes/Stats.gd" type="Script" id=9]
+[ext_resource path="res://assets/sprites/player/Idle-Sheet.png" type="Texture" id=10]
+[ext_resource path="res://actors/ui/EquipSlot.tscn" type="PackedScene" id=11]
+
+[sub_resource type="StyleBoxEmpty" id=1]
+
+[sub_resource type="AtlasTexture" id=2]
+atlas = ExtResource( 10 )
+region = Rect2( 0, 0, 64, 64 )
+
+[node name="UI" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource( 1 )
+
+[node name="Popup" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Main" type="Panel" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 205.0
+margin_top = 143.0
+margin_right = -205.0
+margin_bottom = -121.0
+custom_styles/panel = SubResource( 1 )
+script = ExtResource( 5 )
+
+[node name="Tab" type="TabContainer" parent="Main"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_styles/tab_fg = ExtResource( 3 )
+custom_styles/tab_disabled = ExtResource( 4 )
+custom_styles/tab_bg = ExtResource( 4 )
+custom_styles/panel = ExtResource( 2 )
+tab_align = 0
+
+[node name="Bag" type="Tabs" parent="Main/Tab"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 14.0
+margin_top = 36.0
+margin_right = -17.0
+margin_bottom = -14.0
+tab_align = 0
+script = ExtResource( 7 )
+
+[node name="CenterContainer" type="HBoxContainer" parent="Main/Tab/Bag"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="EquipmentPanel" type="Panel" parent="Main/Tab/Bag/CenterContainer"]
+margin_right = 243.0
+margin_bottom = 286.0
+size_flags_horizontal = 3
+
+[node name="Back" type="TextureRect" parent="Main/Tab/Bag/CenterContainer/EquipmentPanel"]
+modulate = Color( 0, 0, 0, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -29.0
+margin_top = -61.0
+margin_right = 9.0
+margin_bottom = -16.0
+texture = SubResource( 2 )
+expand = true
+stretch_mode = 6
+
+[node name="VBoxContainer" type="GridContainer" parent="Main/Tab/Bag/CenterContainer/EquipmentPanel"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -111.5
+margin_top = -104.0
+margin_right = 111.5
+margin_bottom = 104.0
+size_flags_horizontal = 6
+size_flags_vertical = 6
+custom_constants/vseparation = 8
+columns = 3
+
+[node name="Control" type="Control" parent="Main/Tab/Bag/CenterContainer/EquipmentPanel/VBoxContainer"]
+margin_right = 72.0
+margin_bottom = 64.0
+size_flags_horizontal = 3
+
+[node name="EquipSlot" parent="Main/Tab/Bag/CenterContainer/EquipmentPanel/VBoxContainer" instance=ExtResource( 11 )]
+margin_left = 80.0
+margin_right = 144.0
+type_allowed = "helm"
+
+[node name="Control2" type="Control" parent="Main/Tab/Bag/CenterContainer/EquipmentPanel/VBoxContainer"]
+margin_left = 152.0
+margin_right = 223.0
+margin_bottom = 64.0
+size_flags_horizontal = 3
+
+[node name="EquipSlot2" parent="Main/Tab/Bag/CenterContainer/EquipmentPanel/VBoxContainer" instance=ExtResource( 11 )]
+margin_left = 4.0
+margin_top = 72.0
+margin_right = 68.0
+margin_bottom = 136.0
+type_allowed = "weapon_1"
+
+[node name="EquipSlot3" parent="Main/Tab/Bag/CenterContainer/EquipmentPanel/VBoxContainer" instance=ExtResource( 11 )]
+margin_left = 80.0
+margin_top = 72.0
+margin_right = 144.0
+margin_bottom = 136.0
+type_allowed = "armor"
+
+[node name="EquipSlot4" parent="Main/Tab/Bag/CenterContainer/EquipmentPanel/VBoxContainer" instance=ExtResource( 11 )]
+margin_left = 155.0
+margin_top = 72.0
+margin_right = 219.0
+margin_bottom = 136.0
+type_allowed = "weapon_2"
+
+[node name="Control3" type="Control" parent="Main/Tab/Bag/CenterContainer/EquipmentPanel/VBoxContainer"]
+margin_top = 144.0
+margin_right = 72.0
+margin_bottom = 208.0
+size_flags_horizontal = 3
+
+[node name="EquipSlot5" parent="Main/Tab/Bag/CenterContainer/EquipmentPanel/VBoxContainer" instance=ExtResource( 11 )]
+margin_left = 80.0
+margin_top = 144.0
+margin_right = 144.0
+margin_bottom = 208.0
+
+[node name="InvList" type="GridContainer" parent="Main/Tab/Bag/CenterContainer"]
+unique_name_in_owner = true
+margin_left = 247.0
+margin_right = 583.0
+margin_bottom = 286.0
+columns = 5
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="BagDisplay" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_right = 64.0
+margin_bottom = 64.0
+
+[node name="BagDisplay2" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 68.0
+margin_right = 132.0
+margin_bottom = 64.0
+
+[node name="BagDisplay3" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 136.0
+margin_right = 200.0
+margin_bottom = 64.0
+
+[node name="BagDisplay4" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 204.0
+margin_right = 268.0
+margin_bottom = 64.0
+
+[node name="BagDisplay5" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 272.0
+margin_right = 336.0
+margin_bottom = 64.0
+
+[node name="BagDisplay6" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_top = 68.0
+margin_right = 64.0
+margin_bottom = 132.0
+
+[node name="BagDisplay7" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 68.0
+margin_top = 68.0
+margin_right = 132.0
+margin_bottom = 132.0
+
+[node name="BagDisplay8" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 136.0
+margin_top = 68.0
+margin_right = 200.0
+margin_bottom = 132.0
+
+[node name="BagDisplay9" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 204.0
+margin_top = 68.0
+margin_right = 268.0
+margin_bottom = 132.0
+
+[node name="BagDisplay10" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 272.0
+margin_top = 68.0
+margin_right = 336.0
+margin_bottom = 132.0
+
+[node name="BagDisplay11" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_top = 136.0
+margin_right = 64.0
+margin_bottom = 200.0
+
+[node name="BagDisplay12" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 68.0
+margin_top = 136.0
+margin_right = 132.0
+margin_bottom = 200.0
+
+[node name="BagDisplay13" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 136.0
+margin_top = 136.0
+margin_right = 200.0
+margin_bottom = 200.0
+
+[node name="BagDisplay14" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 204.0
+margin_top = 136.0
+margin_right = 268.0
+margin_bottom = 200.0
+
+[node name="BagDisplay15" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 272.0
+margin_top = 136.0
+margin_right = 336.0
+margin_bottom = 200.0
+
+[node name="BagDisplay16" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_top = 204.0
+margin_right = 64.0
+margin_bottom = 268.0
+
+[node name="BagDisplay17" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 68.0
+margin_top = 204.0
+margin_right = 132.0
+margin_bottom = 268.0
+
+[node name="BagDisplay18" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 136.0
+margin_top = 204.0
+margin_right = 200.0
+margin_bottom = 268.0
+
+[node name="BagDisplay19" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 204.0
+margin_top = 204.0
+margin_right = 268.0
+margin_bottom = 268.0
+
+[node name="BagDisplay20" parent="Main/Tab/Bag/CenterContainer/InvList" instance=ExtResource( 6 )]
+margin_left = 272.0
+margin_top = 204.0
+margin_right = 336.0
+margin_bottom = 268.0
+
+[node name="Stats" type="Tabs" parent="Main/Tab"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 14.0
+margin_top = 36.0
+margin_right = -17.0
+margin_bottom = -14.0
+script = ExtResource( 9 )
+
+[node name="HBox" type="HBoxContainer" parent="Main/Tab/Stats"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="HBoxContainer" type="VBoxContainer" parent="Main/Tab/Stats/HBox"]
+margin_right = 60.0
+margin_bottom = 286.0
+
+[node name="StatBox" parent="Main/Tab/Stats/HBox/HBoxContainer" instance=ExtResource( 8 )]
+margin_right = 60.0
+stat_name = "Strength"
+
+[node name="StatBox2" parent="Main/Tab/Stats/HBox/HBoxContainer" instance=ExtResource( 8 )]
+margin_top = 19.0
+margin_right = 60.0
+margin_bottom = 34.0
+stat_name = "Speed"
+
+[node name="StatBox3" parent="Main/Tab/Stats/HBox/HBoxContainer" instance=ExtResource( 8 )]
+margin_top = 38.0
+margin_right = 60.0
+margin_bottom = 53.0
+stat_name = "Max HP"
+
+[node name="StatBox4" parent="Main/Tab/Stats/HBox/HBoxContainer" instance=ExtResource( 8 )]
+margin_top = 57.0
+margin_right = 60.0
+margin_bottom = 72.0
+stat_name = "Attack"
+
+[node name="Close" type="Button" parent="Main"]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -72.0
+margin_top = -5.0
+margin_right = -9.0
+margin_bottom = 15.0
+text = "Close"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+margin_left = 12.0
+margin_top = 12.0
+margin_right = 281.0
+margin_bottom = 33.0
+
+[node name="Character" type="Button" parent="HBoxContainer"]
+margin_right = 68.0
+margin_bottom = 21.0
+text = "Character"
+
+[connection signal="gui_input" from="." to="." method="_on_UI_gui_input"]
+[connection signal="visibility_changed" from="Main" to="." method="_on_Main_visibility_changed"]
+[connection signal="visibility_changed" from="Main/Tab/Bag" to="Main/Tab/Bag" method="_on_Bag_visibility_changed"]
+[connection signal="pressed" from="Main/Close" to="Main" method="_on_Close_pressed"]
+[connection signal="pressed" from="HBoxContainer/Character" to="." method="_on_Character_pressed"]

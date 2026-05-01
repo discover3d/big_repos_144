@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://b5vfut1o2dt7y"]
+
+[ext_resource type="Script" path="res://scripts/armageddon.gd" id="1_8e712"]
+[ext_resource type="Texture2D" uid="uid://dnd6ttalwd5h1" path="res://textures/armageddon.png" id="1_62fe2"]
+[ext_resource type="PackedScene" uid="uid://dcd413x6dylj8" path="res://scenes/canvas_layer.tscn" id="3_f1aae"]
+[ext_resource type="PackedScene" uid="uid://cvsl6660k3nur" path="res://scenes/paginator.tscn" id="4_ey6ac"]
+
+[node name="Armageddon" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8e712")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 155.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_62fe2")
+
+[node name="CanvasLayer" parent="." instance=ExtResource("3_f1aae")]
+
+[node name="Paginator" parent="." instance=ExtResource("4_ey6ac")]

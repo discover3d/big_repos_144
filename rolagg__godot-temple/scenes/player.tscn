@@ -1,0 +1,39 @@
+[gd_scene load_steps=8 format=3 uid="uid://b6ldjkoega8pl"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_xjuq2"]
+[ext_resource type="PackedScene" uid="uid://d151xa1207gwo" path="res://scenes/blaster.tscn" id="2_4oovm"]
+[ext_resource type="Script" path="res://scripts/aim_cast.gd" id="3_5xpfj"]
+[ext_resource type="PackedScene" uid="uid://cvsl6660k3nur" path="res://scenes/paginator.tscn" id="3_h6078"]
+[ext_resource type="PackedScene" uid="uid://dcd413x6dylj8" path="res://scenes/canvas_layer.tscn" id="5_1k57w"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lnj7h"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yuqct"]
+
+[node name="Player" type="CharacterBody3D" groups=["Player"]]
+script = ExtResource("1_xjuq2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_lnj7h")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_yuqct")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+
+[node name="blaster" parent="Head/Camera3D" instance=ExtResource("2_4oovm")]
+transform = Transform3D(10, 0, 0, 0, 9.39693, 3.4202, 0, -3.4202, 9.39693, 0.57, -0.425, -0.415)
+visible = false
+
+[node name="Paginator" parent="Head/Camera3D" instance=ExtResource("3_h6078")]
+
+[node name="AimCast" type="RayCast3D" parent="Head/Camera3D"]
+target_position = Vector3(0, 0, -1000)
+script = ExtResource("3_5xpfj")
+
+[node name="CanvasLayer" parent="Head/Camera3D" instance=ExtResource("5_1k57w")]

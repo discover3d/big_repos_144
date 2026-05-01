@@ -1,0 +1,56 @@
+{
+	"knight": {
+		"price": 0,
+		"is_unlocked": true,
+		"hp": 8,
+		"damage": 4,
+		"class": "Knight",
+		"name": "Duko",
+		"info": "There's something wonderful about him, perhaps it's a feeling of joy or perhaps it's simply his kindness. But nonetheless, people tend to take pride in knowing him, while spreading stories about him."
+	},
+	"wizard": {
+		"price": 0,
+		"is_unlocked": true,
+		"hp": 6,
+		"damage": 3,
+		"class": "Wizard",
+		"name": "Elmer",
+		"info": "This is the face of Elmer, a true sentinel among humans. He stands alluringly among others, despite his delicate frame."
+	},
+	"elf": {
+		"price": 0,
+		"is_unlocked": true,
+		"hp": 4,
+		"damage": 6,
+		"class": "Elf",
+		"name": "Range",
+		"info": "Eagle like eyes makes him a deadly sharpshooter, trully lives up to his name."
+	},
+	"dino": {
+		"price": 1000,
+		"is_unlocked": false,
+		"hp": 22,
+		"damage": 5,
+		"class": "Dinosaur",
+		"name": "Bing",
+		"info": "Hard skin allows him to ram through enemies without a scratch, Bing is a master of pain."
+	},
+	"dwarf": {
+		"price": 6500,
+		"is_unlocked": false,
+		"hp": 8,
+		"damage": 13,
+		"class": "Dwarf",
+		"name": "Ol' Kaboom",
+		"info": "Came from a clan of blacksmiths, a true master of all blades."
+	},
+	"dragon": {
+		"price": 10000,
+		"is_unlocked": false,
+		"hp": 14,
+		"damage": 19,
+		"class": "Dragon",
+		"name": "Drako",
+		"info": "Lives beneath the mountain of gold, Drako is a mythical legend."
+	}
+}

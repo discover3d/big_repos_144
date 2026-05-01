@@ -1,0 +1,18 @@
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://si15ekedfrqa"]
+
+[ext_resource type="FontFile" uid="uid://lblif24yk2ln" path="res://reso/styles/_bitmap_font____romulus_by_pix3m-d6aokem.ttf" id="1_dryvd"]
+[ext_resource type="StyleBox" uid="uid://bhrt32du36dri" path="res://reso/styles/button_2.tres" id="2_4c8t4"]
+[ext_resource type="StyleBox" uid="uid://bfwoagcy4u0by" path="res://reso/styles/button_1.tres" id="2_uir5c"]
+
+[resource]
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_pressed_color = Color(0.32549, 0.32549, 0.32549, 1)
+Button/font_sizes/font_size = 14
+Button/fonts/font = ExtResource("1_dryvd")
+Button/styles/disabled = ExtResource("2_4c8t4")
+Button/styles/focus = ExtResource("2_uir5c")
+Button/styles/hover = ExtResource("2_uir5c")
+Button/styles/normal = ExtResource("2_uir5c")
+Button/styles/pressed = ExtResource("2_4c8t4")
+Label/font_sizes/font_size = 14
+Label/fonts/font = ExtResource("1_dryvd")

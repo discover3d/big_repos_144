@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bq82wq1bj67l1"]
+
+[ext_resource type="Script" path="res://actors/ui/CustomButton.gd" id="1_j54x6"]
+
+[node name="CustomButton" type="Button"]
+text = "dfdf"
+script = ExtResource("1_j54x6")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://oqcsntux1rn3"]
+
+[node name="WeaponStatBox" type="HBoxContainer"]
+offset_right = 218.0
+offset_bottom = 16.0
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Damage:"
+
+[node name="Amount" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "10 > 11"
+
+[node name="Button" type="Button" parent="."]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Upgrade"

@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://bky84l8s6mewl"]
+
+[ext_resource type="Script" path="res://actors/objs/weapons/Gun.gd" id="1_5ohvy"]
+[ext_resource type="Texture2D" uid="uid://dx46ombgu3m5t" path="res://assets/0x72_DungeonTilesetII_v1.3.png" id="2_mdhgb"]
+
+[node name="Weapon" type="Node2D"]
+script = ExtResource("1_5ohvy")
+damage = 4.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5708
+texture = ExtResource("2_mdhgb")
+region_enabled = true
+region_rect = Rect2(336, 32, 16, 32)
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

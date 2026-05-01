@@ -1,0 +1,275 @@
+[gd_scene load_steps=15 format=3 uid="uid://bu73tgn76plbg"]
+
+[ext_resource type="Script" path="res://scenes/ShopControl.gd" id="1_qh17j"]
+[ext_resource type="Texture2D" uid="uid://bpses46bwnxun" path="res://assets/coin_single.png" id="2_t8pb5"]
+[ext_resource type="Script" path="res://actors/ui/Popup.gd" id="2_v76hr"]
+[ext_resource type="StyleBox" uid="uid://bv0w6aqbokqfo" path="res://reso/styles/button_gold.tres" id="2_wx7fk"]
+[ext_resource type="StyleBox" uid="uid://qibjmre0jvq5" path="res://reso/styles/panel_gray.tres" id="3_eqkkc"]
+[ext_resource type="StyleBox" uid="uid://15j1lrljefdn" path="res://reso/styles/button_gold_disabled.tres" id="3_flafp"]
+[ext_resource type="Texture2D" uid="uid://db3furl8xxor" path="res://assets/coin.png" id="3_tq4or"]
+[ext_resource type="PackedScene" uid="uid://bw8vt3wggdqts" path="res://actors/ui/Card.tscn" id="4_003bs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_god2o"]
+atlas = ExtResource("3_tq4or")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rngrc"]
+atlas = ExtResource("3_tq4or")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6g71"]
+atlas = ExtResource("3_tq4or")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dyhee"]
+atlas = ExtResource("3_tq4or")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fjtl0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_god2o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rngrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6g71")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dyhee")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_akuqq"]
+bg_color = Color(0.117647, 0.117647, 0.117647, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.482353, 0.482353, 0.482353, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="ShopControl" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qh17j")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 80
+
+[node name="Popup" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_v76hr")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Popup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.529412)
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Popup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 167.0
+offset_top = 32.0
+offset_right = -177.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("3_eqkkc")
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/Popup/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = -12.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ItemName" type="Label" parent="CanvasLayer/Popup/Panel/VBox"]
+layout_mode = 2
+text = "Item Name"
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="CanvasLayer/Popup/Panel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Combine" type="Button" parent="CanvasLayer/Popup/Panel/VBox"]
+visible = false
+layout_mode = 2
+text = "Combine"
+
+[node name="Recycle" type="Button" parent="CanvasLayer/Popup/Panel/VBox"]
+layout_mode = 2
+text = "Recycle"
+
+[node name="Close" type="Button" parent="CanvasLayer/Popup/Panel/VBox"]
+layout_mode = 2
+text = "Close"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.203922, 0.203922, 0.203922, 1)
+
+[node name="Reroll" type="Button" parent="."]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 13.0
+offset_right = 362.0
+offset_bottom = 33.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.215686, 0.231373, 0.0352941, 1)
+theme_override_styles/normal = ExtResource("2_wx7fk")
+theme_override_styles/disabled = ExtResource("3_flafp")
+text = "Reroll-99"
+icon = ExtResource("2_t8pb5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 6.0
+offset_right = 116.0
+offset_bottom = 22.0
+
+[node name="Coins" type="Label" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "99999"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VBoxContainer/Coins"]
+position = Vector2(-7, 7)
+sprite_frames = SubResource("SpriteFrames_fjtl0")
+autoplay = "default"
+frame_progress = 0.558667
+
+[node name="CardBox" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 41.0
+offset_right = 366.0
+offset_bottom = 157.0
+
+[node name="Card" parent="CardBox" instance=ExtResource("4_003bs")]
+layout_mode = 2
+
+[node name="Card2" parent="CardBox" instance=ExtResource("4_003bs")]
+layout_mode = 2
+delay = 0.2
+
+[node name="Card3" parent="CardBox" instance=ExtResource("4_003bs")]
+layout_mode = 2
+delay = 0.3
+
+[node name="Card4" parent="CardBox" instance=ExtResource("4_003bs")]
+layout_mode = 2
+delay = 0.4
+
+[node name="ItemsEquip" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 31.0
+offset_top = -88.0
+offset_right = 219.0
+offset_bottom = -8.0
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="ItemsEquip"]
+layout_mode = 2
+text = "Items"
+
+[node name="ItemsList" type="GridContainer" parent="ItemsEquip"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 6
+
+[node name="WeaponsEquip" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 275.0
+offset_top = -88.0
+offset_right = 367.0
+offset_bottom = -8.0
+grow_vertical = 0
+
+[node name="WeaponsAmountLabel" type="Label" parent="WeaponsEquip"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Weapons 6/6"
+
+[node name="WeaponsList" type="GridContainer" parent="WeaponsEquip"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 3
+
+[node name="StatsPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -148.0
+offset_top = 178.0
+offset_right = -20.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_akuqq")
+
+[node name="Play" type="Button" parent="StatsPanel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -33.0
+offset_top = -30.0
+offset_right = 33.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.113725, 0.129412, 0.203922, 1)
+theme_override_styles/normal = ExtResource("2_wx7fk")
+text = "Play"
+
+[connection signal="pressed" from="CanvasLayer/Popup/Panel/VBox/Recycle" to="CanvasLayer/Popup" method="_on_recycle_pressed"]
+[connection signal="pressed" from="CanvasLayer/Popup/Panel/VBox/Close" to="CanvasLayer/Popup" method="_on_close_pressed"]
+[connection signal="pressed" from="Reroll" to="." method="_on_reroll_pressed"]
+[connection signal="pressed" from="StatsPanel/Play" to="." method="_on_play_pressed"]

@@ -1,0 +1,144 @@
+[gd_scene load_steps=12 format=3 uid="uid://c5vhw4rynjvsl"]
+
+[ext_resource type="Script" path="res://actors/entity/Player.gd" id="1_3k3tp"]
+[ext_resource type="PackedScene" uid="uid://bc3y7t5782syf" path="res://actors/components/Hurtbox.tscn" id="2_ajonf"]
+[ext_resource type="PackedScene" uid="uid://oleac8emtvri" path="res://scenes/UI.tscn" id="2_vdnk8"]
+[ext_resource type="Texture2D" uid="uid://dtt2gjinqcv34" path="res://reso/data/sprites/wizard.tres" id="4_ljk84"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mg1tw"]
+bg_color = Color(0.364706, 0.137255, 0.152941, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p0d6s"]
+bg_color = Color(0.909804, 0.129412, 0.14902, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j02r0"]
+
+[sub_resource type="Animation" id="Animation_5dxfx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_udp7x"]
+resource_name = "run"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f01wr"]
+_data = {
+"RESET": SubResource("Animation_5dxfx"),
+"run": SubResource("Animation_udp7x")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kidv3"]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_3k3tp")
+
+[node name="HPBar" type="ProgressBar" parent="."]
+offset_left = -9.0
+offset_top = -23.0
+offset_right = 9.0
+offset_bottom = -19.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_mg1tw")
+theme_override_styles/fill = SubResource("StyleBoxFlat_p0d6s")
+value = 40.0
+show_percentage = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="UI" parent="CanvasLayer" instance=ExtResource("2_vdnk8")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+modulate = Color(0.482353, 1, 0.376471, 1)
+position = Vector2(0, -9)
+shape = SubResource("CircleShape2D_j02r0")
+
+[node name="Hurtbox" parent="." instance=ExtResource("2_ajonf")]
+position = Vector2(0, -8)
+collision_layer = 8
+collision_mask = 4
+hp = 100.0
+free_on_death = false
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -14)
+texture = ExtResource("4_ljk84")
+hframes = 4
+region_rect = Rect2(128, 96, 16, 32)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "run"
+libraries = {
+"": SubResource("AnimationLibrary_f01wr")
+}
+
+[node name="TL" type="Node2D" parent="."]
+position = Vector2(-209, -105)
+
+[node name="BR" type="Node2D" parent="."]
+position = Vector2(208, 105)
+
+[node name="Aim" type="Node2D" parent="."]
+z_index = 10
+
+[node name="WeaponSlot" type="Node2D" parent="Aim"]
+
+[node name="WeaponSlot2" type="Node2D" parent="Aim"]
+position = Vector2(6, -6)
+
+[node name="WeaponSlot3" type="Node2D" parent="Aim"]
+position = Vector2(-6, -6)
+
+[node name="WeaponSlot4" type="Node2D" parent="Aim"]
+position = Vector2(-6, -15)
+
+[node name="WeaponSlot5" type="Node2D" parent="Aim"]
+position = Vector2(6, -15)
+
+[node name="WeaponSlot6" type="Node2D" parent="Aim"]
+position = Vector2(0, -9)
+
+[node name="AttackTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="PlayerDetect" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 64
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetect"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_kidv3")
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="death" from="Hurtbox" to="." method="_on_hurtbox_death"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
+[connection signal="area_entered" from="PlayerDetect" to="." method="_on_player_detect_area_entered"]

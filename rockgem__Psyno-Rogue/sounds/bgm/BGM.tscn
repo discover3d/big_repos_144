@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://eb1mlod8wn1q"]
+
+[ext_resource type="AudioStream" uid="uid://i48tmoh2ap57" path="res://sounds/bgm/Dungeon 05.ogg" id="1_1if4j"]
+
+[node name="BGM" type="Node"]
+process_mode = 3
+
+[node name="BGM1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_1if4j")
+autoplay = true
+bus = &"Music"

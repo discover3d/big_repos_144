@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3 uid="uid://ct6m5mgtjgqbu"]
+
+[ext_resource type="Script" path="res://actors/ui/ShopDisplay.gd" id="1_g6rqw"]
+[ext_resource type="Texture2D" uid="uid://der2yy8djniqy" path="res://reso/data/icons/ui_gold_1.tres" id="1_hys1n"]
+
+[node name="ShopDisplay" type="Panel"]
+custom_minimum_size = Vector2(64, 64)
+script = ExtResource("1_g6rqw")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 9.0
+offset_right = 20.0
+offset_bottom = 49.0
+grow_horizontal = 2
+texture = ExtResource("1_hys1n")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -32.0
+offset_top = 2.0
+offset_right = 32.0
+offset_bottom = 18.0
+grow_horizontal = 2
+text = "500 Coins"
+horizontal_alignment = 1
+
+[node name="Price" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -17.0
+offset_right = 20.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "$0.99"
+horizontal_alignment = 1
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

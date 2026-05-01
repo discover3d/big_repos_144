@@ -1,0 +1,313 @@
+[gd_scene load_steps=4 format=3 uid="uid://b60uxba72mi3s"]
+
+[ext_resource type="Script" path="res://addons/item_creator/editor/Main.gd" id="1_vr4h8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k3g3h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e1co8"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 712.0
+offset_bottom = 592.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_vr4h8")
+
+[node name="HSplitContainer" type="HSplitContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="HSplitContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_k3g3h")
+
+[node name="List" type="ItemList" parent="HSplitContainer/Panel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+item_count = 6
+item_0/text = "Mage Staff"
+item_1/text = "Vengeful Wand"
+item_2/text = "Slicer"
+item_3/text = "Gold Orb"
+item_4/text = "Undead Staff"
+item_5/text = "Revenger"
+
+[node name="Panel2" type="Panel" parent="HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_e1co8")
+
+[node name="Box" type="VBoxContainer" parent="HSplitContainer/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = 10.0
+offset_right = -11.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Name" type="HBoxContainer" parent="HSplitContainer/Panel2/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="HSplitContainer/Panel2/Box/Name"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Name"
+vertical_alignment = 2
+
+[node name="LineEdit" type="LineEdit" parent="HSplitContainer/Panel2/Box/Name"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="ID" type="HBoxContainer" parent="HSplitContainer/Panel2/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="HSplitContainer/Panel2/Box/ID"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "ID"
+vertical_alignment = 2
+
+[node name="LineEdit" type="LineEdit" parent="HSplitContainer/Panel2/Box/ID"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="ItemType" type="HBoxContainer" parent="HSplitContainer/Panel2/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="HSplitContainer/Panel2/Box/ItemType"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Item Type"
+vertical_alignment = 2
+
+[node name="Option" type="OptionButton" parent="HSplitContainer/Panel2/Box/ItemType"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+item_count = 2
+selected = 0
+popup/item_0/text = "Range"
+popup/item_0/id = 0
+popup/item_1/text = "Melee"
+popup/item_1/id = 1
+
+[node name="ItemRarity" type="HBoxContainer" parent="HSplitContainer/Panel2/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="HSplitContainer/Panel2/Box/ItemRarity"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Item Rarity"
+vertical_alignment = 2
+
+[node name="Option" type="OptionButton" parent="HSplitContainer/Panel2/Box/ItemRarity"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+item_count = 4
+selected = 0
+popup/item_0/text = "Common"
+popup/item_0/id = 0
+popup/item_1/text = "Rare"
+popup/item_1/id = 1
+popup/item_2/text = "Mythic"
+popup/item_2/id = 2
+popup/item_3/text = "Legendary"
+popup/item_3/id = 3
+
+[node name="StatsBox" type="VBoxContainer" parent="HSplitContainer/Panel2/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="HSplitContainer/Panel2/Box/StatsBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer3"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Damage"
+vertical_alignment = 2
+
+[node name="Value" type="SpinBox" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer3"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+max_value = 999999.0
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="HSplitContainer/Panel2/Box/StatsBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer4"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Critical Rate"
+vertical_alignment = 2
+
+[node name="Value" type="SpinBox" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer4"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+step = 0.01
+
+[node name="Label2" type="Label" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer4"]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "%"
+vertical_alignment = 2
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="HSplitContainer/Panel2/Box/StatsBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer5"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Critical Hit"
+vertical_alignment = 2
+
+[node name="Value" type="SpinBox" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer5"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+min_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Label2" type="Label" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer5"]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "%"
+vertical_alignment = 2
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="HSplitContainer/Panel2/Box/StatsBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer6"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Attack Speed"
+vertical_alignment = 2
+
+[node name="Value" type="SpinBox" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer6"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+max_value = 500.0
+step = 0.01
+value = 1.0
+
+[node name="HBoxContainer7" type="HBoxContainer" parent="HSplitContainer/Panel2/Box/StatsBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer7"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Life Steal"
+vertical_alignment = 2
+
+[node name="Value" type="SpinBox" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer7"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+step = 0.01
+
+[node name="Label2" type="Label" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer7"]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "%"
+vertical_alignment = 2
+
+[node name="HBoxContainer8" type="HBoxContainer" parent="HSplitContainer/Panel2/Box/StatsBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer8"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Life Steal Chance"
+vertical_alignment = 2
+
+[node name="Value" type="SpinBox" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer8"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+step = 0.01
+
+[node name="Label2" type="Label" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer8"]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "%"
+vertical_alignment = 2
+
+[node name="HBoxContainer9" type="HBoxContainer" parent="HSplitContainer/Panel2/Box/StatsBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer9"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Heal HP Chance"
+vertical_alignment = 2
+
+[node name="Value" type="SpinBox" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer9"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+step = 0.01
+
+[node name="Label2" type="Label" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer9"]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "%"
+vertical_alignment = 2
+
+[node name="HBoxContainer10" type="HBoxContainer" parent="HSplitContainer/Panel2/Box/StatsBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer10"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Heal HP Rate"
+vertical_alignment = 2
+
+[node name="Value" type="SpinBox" parent="HSplitContainer/Panel2/Box/StatsBox/HBoxContainer10"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+max_value = 500.0
+
+[node name="Add" type="Button" parent="HSplitContainer/Panel2/Box"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Add"
+
+[connection signal="item_clicked" from="HSplitContainer/Panel/List" to="." method="_on_list_item_clicked"]
+[connection signal="pressed" from="HSplitContainer/Panel2/Box/Add" to="." method="_on_add_pressed"]

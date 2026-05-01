@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dtvs10yahxd6v"]
+
+[ext_resource type="Script" path="res://actors/objs/weapons/Gun.gd" id="1_4n78q"]
+[ext_resource type="Texture2D" uid="uid://dqbmegq4c1qt5" path="res://reso/data/icons/staff_1.tres" id="2_hsy30"]
+
+[node name="Weapon" type="Node2D"]
+script = ExtResource("1_4n78q")
+damage = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5708
+texture = ExtResource("2_hsy30")
+region_rect = Rect2(336, 128, 16, 32)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.2
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

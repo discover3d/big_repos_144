@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://i48tmoh2ap57"
+path="res://.godot/imported/Dungeon 05.ogg-7650c824a43ad77ce3c890e90b346aaa.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/bgm/Dungeon 05.ogg"
+dest_files=["res://.godot/imported/Dungeon 05.ogg-7650c824a43ad77ce3c890e90b346aaa.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

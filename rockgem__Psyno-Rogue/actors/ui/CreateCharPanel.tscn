@@ -1,0 +1,158 @@
+[gd_scene load_steps=7 format=3 uid="uid://dxvlr7bnqr163"]
+
+[ext_resource type="Script" path="res://actors/ui/CreateCharPanel.gd" id="1_217m4"]
+[ext_resource type="PackedScene" uid="uid://b2tvianstd5te" path="res://actors/ui/CharacterDisplay.tscn" id="2_mgggy"]
+[ext_resource type="StyleBox" uid="uid://dsc5vsj8bxyo3" path="res://reso/styles/panel_locked.tres" id="3_6nskm"]
+[ext_resource type="FontFile" uid="uid://lblif24yk2ln" path="res://reso/styles/_bitmap_font____romulus_by_pix3m-d6aokem.ttf" id="4_2vsnp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xr8a2"]
+bg_color = Color(0.243137, 0.243137, 0.243137, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_l83h8"]
+font_size = 10
+
+[node name="CreateCharPanel" type="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xr8a2")
+script = ExtResource("1_217m4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = 24.0
+offset_right = 303.0
+offset_bottom = -17.0
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Character"
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="CharactersList" type="GridContainer" parent="VBoxContainer/CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 3
+
+[node name="CharacterDisplay" parent="VBoxContainer/CenterContainer/CharactersList" instance=ExtResource("2_mgggy")]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_6nskm")
+
+[node name="CharacterDisplay2" parent="VBoxContainer/CenterContainer/CharactersList" instance=ExtResource("2_mgggy")]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_6nskm")
+
+[node name="CharacterDisplay3" parent="VBoxContainer/CenterContainer/CharactersList" instance=ExtResource("2_mgggy")]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_6nskm")
+
+[node name="CharacterDisplay4" parent="VBoxContainer/CenterContainer/CharactersList" instance=ExtResource("2_mgggy")]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_6nskm")
+
+[node name="CharacterDisplay5" parent="VBoxContainer/CenterContainer/CharactersList" instance=ExtResource("2_mgggy")]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_6nskm")
+
+[node name="CharacterDisplay6" parent="VBoxContainer/CenterContainer/CharactersList" instance=ExtResource("2_mgggy")]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_6nskm")
+
+[node name="Label2" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Weapons"
+horizontal_alignment = 1
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="WeaponsSelectList" type="GridContainer" parent="VBoxContainer/CenterContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 5
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 275.0
+offset_top = 21.0
+offset_right = 341.0
+offset_bottom = 53.0
+theme_override_constants/separation = -4
+
+[node name="Class" type="Label" parent="VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Class"
+
+[node name="Name" type="Label" parent="VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Rock"
+label_settings = SubResource("LabelSettings_l83h8")
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 21.0
+offset_right = 506.0
+offset_bottom = 53.0
+theme_override_constants/separation = -4
+
+[node name="WeaponLabel" type="Label" parent="VBoxContainer3"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Common Sword"
+
+[node name="Info" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -257.0
+offset_top = 56.0
+offset_right = -21.0
+offset_bottom = -43.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("4_2vsnp")
+bbcode_enabled = true
+text = "sasad"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -203.0
+offset_top = -33.0
+offset_right = -45.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 1
+
+[node name="Cancel" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancel"
+
+[node name="Create" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Play"
+
+[connection signal="pressed" from="HBoxContainer/Cancel" to="." method="_on_cancel_pressed"]
+[connection signal="pressed" from="HBoxContainer/Create" to="." method="_on_create_pressed"]

@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://y8tuvcudtdu"]
+
+[ext_resource type="Texture2D" uid="uid://dx46ombgu3m5t" path="res://assets/0x72_DungeonTilesetII_v1.3.png" id="1_nkdb7"]
+
+[resource]
+atlas = ExtResource("1_nkdb7")
+region = Rect2(288, 224, 16, 32)

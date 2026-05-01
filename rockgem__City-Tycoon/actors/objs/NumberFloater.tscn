@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dy8jnuomgtfjv"]
+
+[node name="NumberFloater" type="Node2D"]
+
+[node name="Label" type="Label" parent="."]
+offset_left = -27.0
+offset_top = -29.0
+offset_right = 27.0
+offset_bottom = -3.0
+text = "999"
+horizontal_alignment = 1

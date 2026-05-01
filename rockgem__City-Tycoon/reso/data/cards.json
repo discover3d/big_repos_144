@@ -1,0 +1,82 @@
+{
+	"card_miguel": {
+		"rarity": "gold",
+		"name": "Miguel",
+		"income_add": 3.0,
+		"exp_max": 10,
+		"exp": 0,
+		"is_unlocked": false
+	},
+	"card_nicole": {
+		"rarity": "gold",
+		"name": "Nicole",
+		"income_add": 3.0,
+		"exp_max": 10,
+		"exp": 0,
+		"is_unlocked": false
+	},
+	"card_bea": {
+		"rarity": "gold",
+		"name": "Bea",
+		"income_add": 3.0,
+		"exp_max": 10,
+		"exp": 0,
+		"is_unlocked": false
+	},
+	
+	
+	
+	
+	"card_anne": {
+		"rarity": "rare",
+		"name": "Anne",
+		"income_add": 2.1,
+		"exp_max": 10,
+		"exp": 0,
+		"is_unlocked": false
+	},
+	"card_dexter": {
+		"rarity": "rare",
+		"name": "Dexter",
+		"income_add": 2.1,
+		"exp_max": 10,
+		"exp": 0,
+		"is_unlocked": false
+	},
+	"card_summer": {
+		"rarity": "rare",
+		"name": "Summer",
+		"income_add": 2.1,
+		"exp_max": 10,
+		"exp": 0,
+		"is_unlocked": false
+	},
+	"card_andrew": {
+		"rarity": "rare",
+		"name": "Andrew",
+		"income_add": 2.1,
+		"exp_max": 10,
+		"exp": 0,
+		"is_unlocked": false
+	},
+	
+	
+	
+	
+	"card_sam": {
+		"rarity": "common",
+		"name": "Sam",
+		"income_add": 1.1,
+		"exp_max": 10,
+		"exp": 0,
+		"is_unlocked": false
+	},
+	"card_david": {
+		"rarity": "common",
+		"name": "David",
+		"income_add": 1.1,
+		"exp_max": 10,
+		"exp": 0,
+		"is_unlocked": false
+	},
+}

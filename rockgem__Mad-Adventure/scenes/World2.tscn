@@ -1,0 +1,72 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://resources/cave.tres" type="TileSet" id=1]
+[ext_resource path="res://actors/entities/Player.tscn" type="PackedScene" id=2]
+[ext_resource path="res://scripts/World.gd" type="Script" id=3]
+[ext_resource path="res://actors/objs/Portal.tscn" type="PackedScene" id=4]
+[ext_resource path="res://assets/tilemap/desert2.png" type="Texture" id=6]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 2066, 45 )
+
+[node name="World2" type="Node2D"]
+script = ExtResource( 3 )
+
+[node name="ScriptHolder" type="Node" parent="."]
+
+[node name="Desert2" type="Sprite" parent="."]
+visible = false
+position = Vector2( 476, 169 )
+texture = ExtResource( 6 )
+
+[node name="YSort" type="YSort" parent="."]
+z_index = 99
+
+[node name="TileMap" type="TileMap" parent="YSort"]
+scale = Vector2( 3, 3 )
+tile_set = ExtResource( 1 )
+cell_size = Vector2( 16, 16 )
+show_collision = true
+collision_mask = 2
+format = 1
+tile_data = PoolIntArray( 786423, 1, 65552, 786424, 1, 65553, 786425, 1, 65553, 786426, 1, 65553, 786427, 1, 65553, 786428, 1, 65553, 786429, 1, 65553, 786430, 1, 65553, 786431, 1, 65553, 720896, 1, 65553, 720897, 1, 65553, 720898, 1, 65553, 720899, 1, 65553, 720900, 1, 65553, 720901, 1, 65553, 720902, 1, 65553, 720903, 1, 65553, 720904, 1, 65553, 720905, 1, 65553, 720906, 1, 65553, 720907, 1, 65553, 720908, 1, 65553, 720909, 1, 65553, 720910, 1, 65553, 720911, 1, 65553, 720912, 1, 65553, 720913, 1, 65553, 720914, 1, 65553, 720915, 1, 65553, 720916, 1, 65553, 720917, 1, 65553, 720918, 1, 65553, 720919, 1, 65553, 720920, 1, 65553, 720921, 1, 65553, 720922, 1, 65553, 720923, 1, 65553, 720924, 1, 65554, 851959, 2, 1, 851960, 2, 1, 851961, 2, 1, 851962, 2, 1, 851963, 2, 1, 851964, 2, 1, 851965, 2, 1, 851966, 2, 1, 851967, 2, 1, 786432, 2, 1, 786433, 2, 1, 786434, 2, 1, 786435, 2, 1, 786436, 2, 1, 786437, 2, 1, 786438, 2, 1, 786439, 2, 1, 786440, 2, 1, 786441, 2, 1, 786442, 2, 1, 786443, 2, 1, 786444, 2, 1, 786445, 2, 1, 786446, 2, 1, 786447, 2, 1, 786448, 2, 1, 786449, 2, 1, 786450, 2, 1, 786451, 2, 1, 786452, 2, 1, 786453, 2, 1, 786454, 2, 1, 786455, 2, 1, 786456, 2, 1, 786457, 2, 1, 786458, 2, 1, 786459, 2, 1, 786460, 2, 1 )
+
+[node name="Player" parent="YSort" instance=ExtResource( 2 )]
+position = Vector2( 155, 87 )
+z_index = -1
+
+[node name="Floor" type="StaticBody2D" parent="YSort"]
+position = Vector2( 670, 1265 )
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Floor"]
+shape = SubResource( 1 )
+
+[node name="Floor2" type="StaticBody2D" parent="YSort"]
+position = Vector2( 1425, 583 )
+rotation = 1.5708
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Floor2"]
+shape = SubResource( 1 )
+
+[node name="Floor3" type="StaticBody2D" parent="YSort"]
+position = Vector2( -467, 583 )
+rotation = 1.5708
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Floor3"]
+shape = SubResource( 1 )
+
+[node name="Portals" type="Node2D" parent="."]
+
+[node name="Portal" parent="Portals" instance=ExtResource( 4 )]
+position = Vector2( 1552, 228 )
+
+[node name="CamLimits" type="Node2D" parent="."]
+
+[node name="TL" type="Position2D" parent="CamLimits"]
+position = Vector2( -483, -366 )
+
+[node name="BR" type="Position2D" parent="CamLimits"]
+position = Vector2( 1431, 697 )

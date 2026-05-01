@@ -1,0 +1,261 @@
+[gd_scene load_steps=22 format=3 uid="uid://boai1363kq4gn"]
+
+[ext_resource type="Script" path="res://scenes/Menu.gd" id="1_y21jv"]
+[ext_resource type="Texture2D" uid="uid://cm1qspn7bsarr" path="res://assets/ui/dungeon background 4.png" id="2_3ncld"]
+[ext_resource type="Texture2D" uid="uid://db3furl8xxor" path="res://assets/coin.png" id="3_k3g6d"]
+[ext_resource type="PackedScene" uid="uid://dxvlr7bnqr163" path="res://actors/ui/CreateCharPanel.tscn" id="3_uqu5i"]
+[ext_resource type="PackedScene" uid="uid://dm5mqv3wb57vi" path="res://actors/ui/CategotyButton.tscn" id="5_dgb12"]
+[ext_resource type="StyleBox" uid="uid://vrc61mn6amcm" path="res://reso/styles/panel_default_outline.tres" id="6_rukwu"]
+[ext_resource type="Texture2D" uid="uid://dn8r545ndwmyx" path="res://reso/data/icons/ui_weapon.tres" id="6_x5l6a"]
+[ext_resource type="Texture2D" uid="uid://c6lgdob5lt486" path="res://reso/data/icons/ui_upgrades.tres" id="7_jto1f"]
+[ext_resource type="Script" path="res://scenes/OptionsPanel.gd" id="8_6h377"]
+[ext_resource type="PackedScene" uid="uid://bq82wq1bj67l1" path="res://actors/ui/CustomButton.tscn" id="8_cnge5"]
+[ext_resource type="PackedScene" uid="uid://rlv8606ejlst" path="res://actors/ui/WeaponsUpgradePanel.tscn" id="9_1fhpx"]
+[ext_resource type="PackedScene" uid="uid://bjbsgscun2a7g" path="res://actors/ui/CharactersUpgradePanel.tscn" id="10_au68q"]
+[ext_resource type="PackedScene" uid="uid://ss0sgvj07dlk" path="res://actors/ui/ShopPanel.tscn" id="13_4quat"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wh2f2"]
+font_color = Color(0.992157, 1, 0.843137, 1)
+outline_size = 2
+outline_color = Color(0.101961, 0.101961, 0.101961, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_god2o"]
+atlas = ExtResource("3_k3g6d")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rngrc"]
+atlas = ExtResource("3_k3g6d")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6g71"]
+atlas = ExtResource("3_k3g6d")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dyhee"]
+atlas = ExtResource("3_k3g6d")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_js3wr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_god2o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rngrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6g71")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dyhee")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t3ndg"]
+bg_color = Color(0.266667, 0.266667, 0.266667, 1)
+
+[sub_resource type="Environment" id="Environment_5x6ti"]
+background_mode = 3
+glow_enabled = true
+glow_strength = 0.86
+glow_bloom = 0.03
+glow_hdr_threshold = 0.12
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y21jv")
+
+[node name="Back" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -116.0
+offset_top = -63.0
+offset_right = 117.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_3ncld")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_lock_ = true
+
+[node name="Coins" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_top = -40.0
+offset_right = 2.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "00"
+label_settings = SubResource("LabelSettings_wh2f2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Coins"]
+position = Vector2(-7, 7)
+sprite_frames = SubResource("SpriteFrames_js3wr")
+autoplay = "default"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -34.0
+offset_right = 51.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Play" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+text = "Play"
+
+[node name="Options" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+text = "Options"
+
+[node name="UpgradesButtons" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -47.0
+offset_right = 64.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="CategoryButton" parent="UpgradesButtons" instance=ExtResource("5_dgb12")]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("6_rukwu")
+
+[node name="CategoryButton2" parent="UpgradesButtons" instance=ExtResource("5_dgb12")]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("6_rukwu")
+
+[node name="TextureRect" parent="UpgradesButtons/CategoryButton2" index="0"]
+texture = ExtResource("6_x5l6a")
+
+[node name="Label" parent="UpgradesButtons/CategoryButton2" index="1"]
+text = "Shop"
+
+[node name="CategoryButton3" parent="UpgradesButtons" instance=ExtResource("5_dgb12")]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("6_rukwu")
+
+[node name="TextureRect" parent="UpgradesButtons/CategoryButton3" index="0"]
+texture = ExtResource("7_jto1f")
+
+[node name="Label" parent="UpgradesButtons/CategoryButton3" index="1"]
+text = "Upgrades"
+
+[node name="OptionsPanel" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t3ndg")
+script = ExtResource("8_6h377")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -45.0
+offset_right = 75.0
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MusicBox" type="HBoxContainer" parent="OptionsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="OptionsPanel/VBoxContainer/MusicBox"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "Music:"
+
+[node name="CheckBox" type="CheckBox" parent="OptionsPanel/VBoxContainer/MusicBox"]
+layout_mode = 2
+button_pressed = true
+
+[node name="SFXBox" type="HBoxContainer" parent="OptionsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="OptionsPanel/VBoxContainer/SFXBox"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "SFX:"
+
+[node name="CheckBox" type="CheckBox" parent="OptionsPanel/VBoxContainer/SFXBox"]
+layout_mode = 2
+button_pressed = true
+
+[node name="CloseOptions" parent="OptionsPanel/VBoxContainer" instance=ExtResource("8_cnge5")]
+layout_mode = 2
+text = "Close"
+
+[node name="CreateCharPanel" parent="." instance=ExtResource("3_uqu5i")]
+visible = false
+layout_mode = 1
+
+[node name="WeaponsUpgradePanel" parent="." instance=ExtResource("9_1fhpx")]
+visible = false
+layout_mode = 1
+
+[node name="CharactersUpgradePanel" parent="." instance=ExtResource("10_au68q")]
+visible = false
+layout_mode = 1
+
+[node name="ShopPanel" parent="." instance=ExtResource("13_4quat")]
+visible = false
+layout_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_5x6ti")
+
+[connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="clicked" from="UpgradesButtons/CategoryButton" to="." method="_on_category_button_clicked"]
+[connection signal="clicked" from="UpgradesButtons/CategoryButton2" to="." method="_on_category_button_2_clicked"]
+[connection signal="pressed" from="OptionsPanel/VBoxContainer/MusicBox/CheckBox" to="OptionsPanel" method="_on_check_box_pressed" binds= ["music"]]
+[connection signal="pressed" from="OptionsPanel/VBoxContainer/SFXBox/CheckBox" to="OptionsPanel" method="_on_check_box_pressed" binds= ["sfx"]]
+[connection signal="pressed" from="OptionsPanel/VBoxContainer/CloseOptions" to="." method="_on_close_options_pressed"]
+
+[editable path="UpgradesButtons/CategoryButton2"]
+[editable path="UpgradesButtons/CategoryButton3"]

@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://b882cwvh6ikkk"]
+
+[ext_resource type="Script" path="res://actors/ui/ItemDisplay.gd" id="1_ctdpk"]
+
+[node name="WeaponDisplay" type="Panel"]
+custom_minimum_size = Vector2(28, 28)
+script = ExtResource("1_ctdpk")
